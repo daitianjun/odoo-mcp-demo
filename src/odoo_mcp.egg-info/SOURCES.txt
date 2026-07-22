@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/odoo_mcp/__init__.py
+src/odoo_mcp/auth.py
+src/odoo_mcp/config.py
+src/odoo_mcp/main.py
+src/odoo_mcp/odoo_client.py
+src/odoo_mcp/server.py
+src/odoo_mcp.egg-info/PKG-INFO
+src/odoo_mcp.egg-info/SOURCES.txt
+src/odoo_mcp.egg-info/dependency_links.txt
+src/odoo_mcp.egg-info/requires.txt
+src/odoo_mcp.egg-info/top_level.txt

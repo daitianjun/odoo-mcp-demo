@@ -1,0 +1,93 @@
+Metadata-Version: 2.4
+Name: odoo-mcp
+Version: 0.1.0
+Summary: Odoo MCP server with secret-key authentication
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn>=0.30.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: pydantic>=2.7.0
+Requires-Dist: pydantic-settings>=2.3.0
+Requires-Dist: fastmcp>=2.0.0
+
+# Odoo MCP Skeleton
+
+This is a Python skeleton for an Odoo MCP server built with `fastmcp`.
+
+It includes:
+
+- `FastMCP` tool registration
+- `FastAPI` HTTP service
+- `secret-key` header authentication for `/mcp`
+- Odoo JSON-RPC client wrapper
+- Example read-only tools
+
+## Quick Start With uv
+
+1. Install `uv`.
+2. Enter the project directory.
+3. Sync dependencies:
+
+```bash
+uv sync
+```
+
+4. Copy environment variables:
+
+```bash
+copy .env.example .env
+```
+
+5. Fill in:
+
+- `MCP_SECRET_KEY`
+- `ODOO_BASE_URL`
+- `ODOO_DB`
+- `ODOO_USERNAME`
+- `ODOO_PASSWORD`
+
+6. Start the server:
+
+```bash
+uv run uvicorn odoo_mcp.main:app --host 127.0.0.1 --port 8080
+```
+
+On Windows PowerShell, you can also use:
+
+```powershell
+.\run.ps1
+```
+
+## Authentication
+
+Clients must send this header when connecting to the MCP endpoint:
+
+```text
+secret-key: your-secret-value
+```
+
+## Suggested MCP Endpoint
+
+```text
+http://127.0.0.1:8080/mcp
+```
+
+## Common uv Commands
+
+```bash
+uv sync
+uv run uvicorn odoo_mcp.main:app --host 127.0.0.1 --port 8080
+uv run python -c "import odoo_mcp; print('ok')"
+```
+
+## Notes About `fastmcp` Versions
+
+`FastMCP` has changed quickly across versions. This skeleton isolates the MCP-to-ASGI mounting logic in [`src/odoo_mcp/server.py`](C:/Users/tianjun.dai/Documents/AI转型项目/tools/odoo-mcp/src/odoo_mcp/server.py). If your installed version exposes a different HTTP adapter, update only that file.
+
+## Example Tools
+
+- `odoo_healthcheck`
+- `search_customers`
+- `get_customer_detail`
+- `list_sale_orders`
